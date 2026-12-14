@@ -1,0 +1,32 @@
+        elif event.key==K_LEFT:
+            keys[1]=True
+        elif event.key==K_DOWN:
+            keys[2]=True
+        elif event.key==K_RIGHT:
+            keys[3]=True
+    #check if any keyboard button is released
+    if event.type == pygame.KEYUP:
+        #check which button is released
+        if event.key==pygame.K_UP:
+            keys[0]=False
+        elif event.key==pygame.K_LEFT:
+            keys[1]=False
+        elif event.key==pygame.K_DOWN:
+            keys[2]=False
+        elif event.key==pygame.K_RIGHT:
+            keys[3]=False
+# If the up button is pressed
+if keys:
+    if player_y> 0:     # If the coordinate is greater than 0 (not outside the playing field)
+        player_y -= 7 # Change the y position by  pixels. The player moves upwards
+# If the down key is pressed
+elif keys:
+    if player_y <536: # If the coordinate is less than the height of the playing field
+        player_y += 7    # Change the y position by 2 pixels. The player goes down
+# Update x-position
+# If the left key is pressed
+if keys:
+    if player_x> 0:     # If the player is inside the playing field
+        player_x -= 2  # Decrease x position. The player goes left
+# If the right key is pressed
+elif keys:
